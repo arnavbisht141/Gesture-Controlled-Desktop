@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gesture Desktop Control</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-zinc-950 text-zinc-200 font-sans">
+
+<div class="min-h-screen flex flex-col">
+
+<header class="px-8 py-5 border-b border-zinc-800/70 backdrop-blur-md bg-zinc-950/70 flex justify-between items-center">
+
+    <div class="flex items-center space-x-4">
+        <h1 class="text-2xl font-semibold tracking-wide text-zinc-100">
+            Gesture Desktop Control
+        </h1>
+
+        <div id="modelStatus"
+             class="px-3 py-1 rounded-full text-sm bg-red-600 transition-all duration-300">
+            Model: Not Trained
+        </div>
+    </div>
+
+    <div id="connectionStatus"
+         class="px-3 py-1 rounded-full text-sm bg-red-600 transition-all duration-300">
+        Disconnected
+    </div>
+
+</header>
+
+
+<main class="flex-1 p-8 grid grid-cols-12 gap-8">
+
+    <!-- LEFT SIDE (Live + Predictions) -->
+    <div class="col-span-7 space-y-8">
+
+        <!-- Live Camera -->
+        <div class="bg-zinc-900/70 backdrop-blur-md rounded-2xl p-6 border border-zinc-800 shadow-xl">
+
+            <h2 class="text-lg font-semibold mb-4 text-zinc-100">Live Camera</h2>
+
+            <div class="relative rounded-xl overflow-hidden border border-zinc-800">
+                <img id="videoFeed"
+                     class="w-full transition-all duration-300"
+                     src="">
+            </div>
+
+        </div>
+
+        <!-- Predictions -->
+        <div class="bg-zinc-900/70 backdrop-blur-md rounded-2xl p-6 border border-zinc-800 shadow-xl">
+
+            <h2 class="text-lg font-semibold mb-3 text-zinc-100">
+                Live Predictions
+            </h2>
+
+            <div id="stableDisplay"
+                 class="text-3xl font-bold text-emerald-400 mb-3 transition-all duration-300">
+                —
+            </div>
+
+            <div id="rawDisplay"
+                 class="text-sm text-zinc-400 space-y-1">
+                No data
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE (Controls + Gestures) -->
+    <div class="col-span-5 space-y-8">
+
+        <!-- Recording -->
+        <div class="bg-zinc-900/70 backdrop-blur-md rounded-2xl p-6 border border-zinc-800 shadow-xl space-y-4">
+
+            <h2 class="text-lg font-semibold text-zinc-100">
+                Recording
+            </h2>
+
+            <input id="gestureInput"
+                   placeholder="Gesture name"
+                   class="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500 transition-all duration-200">
+
+            <div class="grid grid-cols-2 gap-3">
+                <button id="startRecordBtn"
+                        class="bg-emerald-600 hover:bg-emerald-500 transition rounded-lg py-2 font-medium">
+                    Start
+                </button>
+
+                <button id="stopRecordBtn"
+                        class="bg-zinc-700 hover:bg-zinc-600 transition rounded-lg py-2 font-medium">
+                    Stop
+                </button>
+            </div>
+
+            <!-- Recording Indicator -->
+            <div class="space-y-2">
+
+                <div class="flex items-center space-x-2 text-sm text-zinc-400">
+                    <div id="recordDot"
+                         class="w-3 h-3 rounded-full bg-red-600 opacity-0 transition-all duration-300">
+                    </div>
+                    <span id="recordStatusText">Not recording</span>
+                </div>
+
+                <div class="w-full bg-zinc-800 rounded-full h-2 overflow-hidden">
+                    <div id="recordBar"
+                         class="h-2 bg-emerald-500 transition-all duration-200"
+                         style="width: 0%">
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Model -->
+        <div class="bg-zinc-900/70 backdrop-blur-md rounded-2xl p-6 border border-zinc-800 shadow-xl space-y-4">
+
+            <h2 class="text-lg font-semibold text-zinc-100">
+                Model
+            </h2>
+
+            <button id="retrainBtn"
+                    class="w-full bg-indigo-600 hover:bg-indigo-500 transition rounded-lg py-2 font-medium">
+                Retrain Model
+            </button>
+
+            <div id="retrainStatus"
+                 class="text-sm text-zinc-400">
+                —
+            </div>
+
+        </div>
+
+
+        <!-- Gesture List -->
+        <div class="bg-zinc-900/70 backdrop-blur-md rounded-2xl p-6 border border-zinc-800 shadow-xl">
+
+            <h2 class="text-lg font-semibold mb-4 text-zinc-100">
+                Gestures
+            </h2>
+
+            <div id="gestureList"
+                 class="space-y-3">
+                Loading...
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+
+</html>
+
+
+
+
+

@@ -1,0 +1,26 @@
+{
+    "finger_up": {
+        "action": "",
+        "hold_time": 1.2
+    },
+    "fist": {
+        "action": "",
+        "hold_time": 1.2
+    },
+    "niggrjun": {
+        "action": "",
+        "hold_time": 1.2
+    },
+    "palm": {
+        "action": "",
+        "hold_time": 1.2
+    },
+    "thumb_up": {
+        "action": "",
+        "hold_time": 1.2
+    },
+    "aims": {
+        "action": "",
+        "hold_time": 1.2
+    }
+}
