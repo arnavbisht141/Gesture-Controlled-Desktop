@@ -1,6 +1,6 @@
 {
     "finger_up": {
-        "action": "",
+        "action": "alt_tab",
         "hold_time": 1.2
     },
     "fist": {
