@@ -55,7 +55,6 @@ STATIC_DIR = os.path.join(BASE_DIR, "static")                  # backend/app/sta
 DATA_DIR = os.path.join(PROJECT_ROOT, "data")                  # backend/data
 
 
-# 🔥 Correct static mount
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
