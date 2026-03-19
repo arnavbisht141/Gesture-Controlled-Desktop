@@ -22,5 +22,9 @@
     "aims": {
         "action": "",
         "hold_time": 1.2
+    },
+    "harshit": {
+        "action": "snap_right",
+        "hold_time": 1.2
     }
 }
